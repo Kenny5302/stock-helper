@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "Stock Helper (Yahoo Finance)",
+    "version": "0.1.0",
+    "permissions": ["storage"],
+    "host_permissions": [
+      "*://finance.yahoo.com/*",
+      "http://127.0.0.1:8000/*",
+      "http://localhost:8000/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["*://finance.yahoo.com/quote/*"],
+        "js": ["content.js"],
+        "css": ["styles.css"]
+      }
+    ]
+  }
